@@ -50,7 +50,6 @@ class AplikasiKocokin(tk.Tk):
                      values=["Anggota Biasa", "Pengurus"]).pack(padx=8)
         ttk.Button(kiri, text="Tambah Anggota", command=self.aksi_tambah).pack(fill="x", padx=8, pady=(10, 3))
         ttk.Button(kiri, text="Hapus Terpilih", command=self.aksi_hapus).pack(fill="x", padx=8, pady=3)
-        ttk.Button(kiri, text="Isi Data Contoh", command=self.aksi_contoh).pack(fill="x", padx=8, pady=3)
         ttk.Label(kiri, text="Pengurus dapat potongan\niuran 10%.", foreground="gray").pack(padx=8, pady=12)
 
         tengah = ttk.LabelFrame(badan, text="Status Setoran Ronde Ini")
@@ -145,16 +144,6 @@ class AplikasiKocokin(tk.Tk):
             return
         try:
             self.arisan.hapus_anggota(ang)
-        except ValueError as e:
-            messagebox.showwarning("Tidak bisa", str(e))
-        self.refresh()
-
-    def aksi_contoh(self):
-        daftar = [("Bimo", "Pengurus"), ("Siti", "Anggota Biasa"), ("Andi", "Anggota Biasa"),
-                  ("Dewi", "Anggota Biasa"), ("Raka", "Anggota Biasa")]
-        try:
-            for nama, jenis in daftar:
-                self.arisan.tambah_anggota(nama, jenis)
         except ValueError as e:
             messagebox.showwarning("Tidak bisa", str(e))
         self.refresh()
