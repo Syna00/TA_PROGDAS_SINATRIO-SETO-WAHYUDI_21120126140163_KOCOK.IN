@@ -13,7 +13,7 @@ class AplikasiKocokin(tk.Tk):
         self.title("Kocok.in - Sistem Arisan Digital")
         self.geometry("1150x620")
 
-        self.arisan = Arisan()                     # semua data dan aturan ada di sini
+        self.arisan = Arisan()                    
         self.var_nominal = tk.StringVar(value=str(self.arisan.nominal))
         self.var_nama = tk.StringVar()
         self.var_jenis = tk.StringVar(value="Anggota Biasa")

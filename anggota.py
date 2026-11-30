@@ -1,5 +1,3 @@
-"""OOP: class Anggota (abstraction) dan turunannya (inheritance, polymorphism)."""
-
 from abc import ABC, abstractmethod
 
 
