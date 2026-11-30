@@ -31,9 +31,10 @@ class AplikasiKocokin(tk.Tk):
         atas.pack(fill="x", padx=10, pady=(10, 5))
         ttk.Label(atas, text="Iuran per anggota (Rp):").grid(row=0, column=0, padx=6, pady=8)
         ttk.Entry(atas, textvariable=self.var_nominal, width=12).grid(row=0, column=1)
-        ttk.Button(atas, text="Terapkan", command=self.aksi_atur_nominal).grid(row=0, column=2, padx=6)
+        tk.Button(atas, text="Terapkan", command=self.aksi_atur_nominal, bg="orange").grid(row=0, column=2, padx=6)
         ttk.Label(atas, textvariable=self.var_ronde, font=("Arial", 11, "bold")).grid(row=0, column=3, padx=30)
         ttk.Label(atas, textvariable=self.var_pot, font=("Arial", 11)).grid(row=0, column=4)
+        tk.Button(atas, text="Ulang Arisan", command=self.aksi_ulang, bg="orange").grid(row=0, column=5, padx=30)
 
         # --- badan: kiri (anggota), tengah (tabel), kanan (antrean dan riwayat) ---
         badan = ttk.Frame(self)
@@ -48,8 +49,8 @@ class AplikasiKocokin(tk.Tk):
         ttk.Label(kiri, text="Jenis:").pack(anchor="w", padx=8, pady=(8, 0))
         ttk.Combobox(kiri, textvariable=self.var_jenis, width=19, state="readonly",
                      values=["Anggota Biasa", "Pengurus"]).pack(padx=8)
-        ttk.Button(kiri, text="Tambah Anggota", command=self.aksi_tambah).pack(fill="x", padx=8, pady=(10, 3))
-        ttk.Button(kiri, text="Hapus Terpilih", command=self.aksi_hapus).pack(fill="x", padx=8, pady=3)
+        tk.Button(kiri, text="Tambah Anggota", command=self.aksi_tambah, bg="orange").pack(fill="x", padx=8, pady=(10, 3))
+        tk.Button(kiri, text="Hapus Terpilih", command=self.aksi_hapus, bg="orange").pack(fill="x", padx=8, pady=3)
         ttk.Label(kiri, text="Pengurus dapat potongan\niuran 10%.", foreground="gray").pack(padx=8, pady=12)
 
         tengah = ttk.LabelFrame(badan, text="Status Setoran Ronde Ini")
@@ -66,9 +67,9 @@ class AplikasiKocokin(tk.Tk):
 
         tombol = ttk.Frame(tengah)
         tombol.pack(fill="x", padx=8, pady=(0, 8))
-        ttk.Button(tombol, text="Catat Setoran", command=self.aksi_setoran).pack(side="left")
-        ttk.Button(tombol, text="KOCOK!", command=self.aksi_kocok).pack(side="left", padx=8)
-        ttk.Button(tombol, text="Undo", command=self.aksi_undo).pack(side="left")
+        tk.Button(tombol, text="Catat Setoran", command=self.aksi_setoran, bg="orange").pack(side="left")
+        tk.Button(tombol, text="KOCOK!", command=self.aksi_kocok, bg="orange").pack(side="left", padx=8)
+        tk.Button(tombol, text="Undo", command=self.aksi_undo, bg="orange").pack(side="left")
         ttk.Radiobutton(tombol, text="Acak", variable=self.var_mode, value="acak").pack(side="right")
         ttk.Radiobutton(tombol, text="Urut", variable=self.var_mode, value="urut").pack(side="right", padx=6)
         ttk.Label(tombol, text="Mode kocok:").pack(side="right")
@@ -185,3 +186,11 @@ class AplikasiKocokin(tk.Tk):
             return
         self.refresh()
         messagebox.showinfo("Undo berhasil", "Dibatalkan:\n" + transaksi.deskripsi())
+
+    def aksi_ulang(self):
+        if messagebox.askyesno("Ulang Arisan", "Hapus semua data dan mulai dari awal?"):
+            self.arisan = Arisan()          # buat arisan baru yang masih kosong
+            self.var_nama.set("")
+            self.var_jenis.set("Anggota Biasa")
+            self.var_mode.set("acak")
+            self.refresh()

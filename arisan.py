@@ -83,8 +83,8 @@ class Arisan:
         if anggota.id in self.lunas:
             raise ValueError(f"{anggota.nama} sudah lunas di ronde {self.ronde}.")
         wajib = anggota.hitung_iuran(self.nominal)
-        if nominal < wajib:
-            raise ValueError(f"Setoran kurang. Iuran {anggota.nama} adalah {rupiah(wajib)}.")
+        if nominal != wajib:
+            raise ValueError(f"Setoran harus pas. Iuran {anggota.nama} adalah {rupiah(wajib)}.")
         self.lunas.add(anggota.id)
         self.riwayat.append(TransaksiSetoran(self.ronde, anggota, wajib))  # push ke stack
 
